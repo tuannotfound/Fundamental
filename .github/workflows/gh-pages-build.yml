@@ -36,9 +36,8 @@ jobs:
           mkdir -p please
           mv index.html Style.css Style_Phone.css Style_PhoneMini.css Used_art Fonts Code.js Code.js.map last_build.txt LICENSE please/
 
-      - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
-          folder: please
-          clean: true
-          clean-exclude: README.md
+          name: github-pages-build
+          path: please/
